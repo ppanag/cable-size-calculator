@@ -4,6 +4,8 @@
 
 A free web calculator that picks the minimum conductor cross-section for low-voltage installations to IEC 60364. It is a single HTML page, so it runs in any browser, with no installation, login or tracking. English and Greek.
 
+**Works offline.** The page has no external dependencies: no scripts, fonts or server calls. Once it has loaded, every calculation runs in your browser. To use it without internet, for example on site, save the page (Ctrl+S, or "Download" on a phone) or download [`index.html`](index.html) and open it in any browser.
+
 ## What it does
 
 The size is the larger of two criteria:
