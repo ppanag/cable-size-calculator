@@ -4,6 +4,8 @@
 
 A free web calculator that picks the minimum conductor cross-section for low-voltage installations to IEC 60364. It is a single HTML page, so it runs in any browser, with no installation, login or tracking. English and Greek.
 
+**Works offline.** The page has no external dependencies: no scripts, fonts or server calls. Once it has loaded, every calculation runs in your browser. To use it without internet, for example on site, save the page (Ctrl+S, or "Download" on a phone) or download [`index.html`](index.html) and open it in any browser.
+
 ## What it does
 
 The size is the larger of two criteria:
@@ -19,7 +21,3 @@ Options:
 - **Results:** resistance, reactance, actual voltage drop, voltage at the load, utilisation and energy loss. A shareable link stores all the inputs.
 
 The notes pane explains each method and its assumptions. The results are an aid to design and do not replace checks by a qualified engineer: protective devices, fault-loop impedance, local regulations.
-
-## Tests
-
-See [tests/README.md](tests/README.md): a regression against the previous version, checks of the short-time results against independent implementations, and checks against the standard's tables.
