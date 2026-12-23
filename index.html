@@ -79,6 +79,7 @@
   footer{text-align:center;margin-top:28px;font-size:.8rem;color:var(--muted)}
   footer a{color:var(--accent);text-decoration:none}
   footer a:hover{text-decoration:underline}
+  footer .copy{margin-top:6px;font-size:.75rem;opacity:.85}
   .note{font-size:.78rem;color:#8b98a5;margin-top:16px;line-height:1.5}
   .or{display:flex;align-items:center;gap:10px;font-size:.74rem;color:var(--muted);margin:-2px 0 10px}
   .or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
@@ -298,7 +299,10 @@
     </div>
   </div>
 
-  <footer>Made by <a href="https://github.com/ppanag" target="_blank" rel="noopener">Panux</a></footer>
+  <footer>
+    Made by <a href="https://github.com/ppanag" target="_blank" rel="noopener">Panux</a>
+    <div class="copy" data-i18n="copyright">© 2026. All rights reserved.</div>
+  </footer>
 </div>
 
 <script>
@@ -370,6 +374,7 @@ const ADIA = {cu:{K:226, B:234.5}, al:{K:148, B:228}};
 // ---------------- i18n ----------------
 const I18N = {
   en:{
+    copyright:'© {year}. All rights reserved.',
     and:'and',
     lbl_grouping_d:'Number of cables (one per duct, ducts touching)',
     lbl_barinst:'Installation', opt_barair:'In free air', opt_barenc:'In trunking / enclosure', lbl_barfac:'Enclosure derating factor',
@@ -409,6 +414,7 @@ const I18N = {
     lbl_distance_bar:'Busbar length (m)',
   },
   el:{
+    copyright:'© {year}. Με επιφύλαξη παντός δικαιώματος.',
     and:'και',
     lbl_grouping_d:'Πλήθος καλωδίων (ένα ανά σωλήνα, σωλήνες σε επαφή)',
     lbl_barinst:'Εγκατάσταση', opt_barair:'Ελεύθερα στον αέρα', opt_barenc:'Σε κανάλι / περίβλημα', lbl_barfac:'Συντελεστής μείωσης λόγω περιβλήματος',
@@ -463,7 +469,7 @@ function fill(s, vars){
 function applyLang(){
   document.documentElement.lang = lang;
   document.title = t('title');
-  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n).replace('{year}', new Date().getFullYear()); });
   if($('ctype').value!=='bar' && $('method').value==='D') $('ambLbl').textContent = t('lbl_ground');
   document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
   document.querySelectorAll('#lang button').forEach(b => b.classList.toggle('on', b.dataset.l === lang));
