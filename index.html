@@ -772,7 +772,16 @@ function loadInputs(){
 try{ loadInputs(); }catch(e){}
 
 // Initialise language (persisted) then render
-try{ const saved = localStorage.getItem('cablecalc-lang'); if(saved && I18N[saved]) lang = saved; }catch(e){}
+// Order: 1) the visitor's saved choice, 2) browser language is Greek,
+// 3) visitor is in Greece (Cloudflare only, via its /cdn-cgi/trace; harmless 404 elsewhere), 4) English.
+let hasSaved = false;
+try{ const saved = localStorage.getItem('cablecalc-lang'); if(saved && I18N[saved]){ lang = saved; hasSaved = true; } }catch(e){}
+if(!hasSaved && (navigator.languages || [navigator.language]).some(l => /^el\b/i.test(l || ''))) lang = 'el';
+else if(!hasSaved){
+  fetch('/cdn-cgi/trace').then(r => r.ok ? r.text() : '').then(t => {
+    if(/^loc=GR$/m.test(t)){ lang = 'el'; applyLang(); }
+  }).catch(() => {});
+}
 applyLang();
 </script>
 </body>
